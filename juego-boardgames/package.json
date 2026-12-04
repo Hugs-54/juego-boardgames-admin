@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "predev": "node scripts/list-public-images.mjs",
-    "prebuild": "node scripts/list-public-images.mjs"
+    "prebuild": "node scripts/list-public-images.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.1.5",

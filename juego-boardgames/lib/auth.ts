@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, timingSafeEqual } from "crypto";
+import { createHash, scryptSync, timingSafeEqual } from "crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
@@ -21,10 +21,18 @@ function safeEqual(a: string, b: string) {
 export function authConfigured(): boolean {
   return Boolean(
     process.env.ADMIN_USERNAME &&
-      process.env.ADMIN_PASSWORD &&
+      process.env.ADMIN_PASSWORD_HASH &&
       process.env.AUTH_SECRET &&
       process.env.AUTH_SECRET.length >= 16,
   );
+}
+
+function verifyPassword(password: string): boolean {
+  const [scheme, salt, hash] = (process.env.ADMIN_PASSWORD_HASH ?? "").split(":");
+  if (scheme !== "scrypt" || !salt || !hash) return false;
+  const expected = Buffer.from(hash, "hex");
+  const actual = scryptSync(password, salt, expected.length);
+  return timingSafeEqual(new Uint8Array(actual), new Uint8Array(expected));
 }
 
 export async function isAdmin(): Promise<boolean> {
@@ -89,7 +97,7 @@ export async function login(username: string, password: string): Promise<LoginRe
     return {
       ok: false,
       error:
-        "L'authentification n'est pas configurée (ADMIN_USERNAME, ADMIN_PASSWORD, AUTH_SECRET).",
+        "L'authentification n'est pas configurée (ADMIN_USERNAME, ADMIN_PASSWORD_HASH, AUTH_SECRET).",
     };
   }
   const ip = clientIp();
@@ -101,8 +109,7 @@ export async function login(username: string, password: string): Promise<LoginRe
   }
 
   const okUser = safeEqual(username.trim(), process.env.ADMIN_USERNAME!);
-  const okPass = safeEqual(password, process.env.ADMIN_PASSWORD!);
-  if (!(okUser && okPass)) {
+  const okPass = verifyPassword(password);  if (!(okUser && okPass)) {
     await addAttempt(ip);
     await new Promise((r) => setTimeout(r, 600));
     return { ok: false, error: "Identifiant ou mot de passe incorrect." };
