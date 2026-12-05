@@ -12,7 +12,7 @@ export default async function SiteLayout({
 
   return (
     <>
-      <header>
+      <header className="relative z-50">
         <Navbar
           games={games.map((g) => ({ id: g.id, name: g.name, slug: g.slug }))}
         />

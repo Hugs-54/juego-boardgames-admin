@@ -31,7 +31,7 @@ export default function PreviewClient({
 
   return (
     <div className="bg-white">
-      <header>{header}</header>
+      <header className="relative z-50">{header}</header>
       <main>
         <GameView game={game} />
       </main>
