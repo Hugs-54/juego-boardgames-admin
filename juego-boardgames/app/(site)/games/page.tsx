@@ -1,6 +1,7 @@
 import React from "react";
 import GameGridDetailed from "../../components/game-grid-detailed";
 import { getPublishedGames } from "@/lib/games";
+export const dynamic = "force-dynamic";
 
 export default async function Games() {
   const games = await getPublishedGames();

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GameView from "../../components/game-view";
-import { getPublishedGameBySlug, getPublishedGames } from "@/lib/games";
+import { getPublishedGameBySlug } from "@/lib/games";
 import { truncate } from "@/lib/utils";
+export const dynamic = "force-dynamic";
 
 type Props = { params: { slug: string } };
-
-export async function generateStaticParams() {
-  const games = await getPublishedGames();
-  return games.map((g) => ({ slug: g.slug }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = await getPublishedGameBySlug(params.slug);
@@ -18,7 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${game.name} – Ju&Go`,
     description:
       truncate(
-        game.description.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+        game.description
+          .replace(/\*\*/g, "")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
         160,
       ) || undefined,
     openGraph: game.logo ? { images: [game.logo] } : undefined,

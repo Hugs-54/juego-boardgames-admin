@@ -1,20 +1,16 @@
-// Lecture des jeux pour le site public (mise en cache + invalidation par tag).
+// Lecture des jeux pour le site public (une seule lecture par requête).
 import "server-only";
-import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { readAllOrSeed } from "./store";
 import { sortGames } from "./utils";
 import type { Game } from "./types";
 
 export const GAMES_TAG = "games";
 
-const cachedAll = unstable_cache(
-  async () => sortGames((await readAllOrSeed()).games),
-  ["games:all"],
-  { tags: [GAMES_TAG], revalidate: 3600 },
-);
+const loadAll = cache(async () => sortGames((await readAllOrSeed()).games));
 
 export async function getPublishedGames(): Promise<Game[]> {
-  return (await cachedAll()).filter((g) => g.published);
+  return (await loadAll()).filter((g) => g.published);
 }
 
 export async function getPublishedGameBySlug(

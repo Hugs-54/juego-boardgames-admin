@@ -4,6 +4,7 @@ import TitlePage from "../components/title-page";
 import GameGrid from "../components/game-grid";
 import { getPublishedGames } from "@/lib/games";
 import { truncate } from "@/lib/utils";
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const games = await getPublishedGames();
