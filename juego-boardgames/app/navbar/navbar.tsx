@@ -43,7 +43,7 @@ export default function Navbar({ games }: { games: NavGame[] }) {
           <div className="group px-5 hover:scale-110 transition-transform">
             <Link
               href="/games"
-              className="text-[#58937E] hover:text-[#73bea4] group-hover:underline md:underline-offset-10 xl:underline-offset-20"
+              className="text-[#58937E] hover:text-[#73bea4] "
             >
               JEUX
             </Link>

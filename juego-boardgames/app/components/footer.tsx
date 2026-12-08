@@ -11,15 +11,12 @@ export default async function Footer() {
         <Link href="/" className="hover:underline">
           Accueil
         </Link>
-        {games.map((game) => (
-          <Link
-            key={game.id}
-            className="hover:underline"
-            href={`/${game.slug}`}
-          >
-            {game.name}
-          </Link>
-        ))}
+        <Link href="/games" className="hover:underline">
+          Jeux
+        </Link>
+        <Link href="/discover-us" className="hover:underline">
+          Nous découvrir
+        </Link>
         <Link href="/contact" className="hover:underline">
           Contact
         </Link>
